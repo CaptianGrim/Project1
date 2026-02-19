@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — Citizen Services</title>
+    <meta name="description"
+        content="Submit service requests, report issues, and track resolution across Nova City's municipal services.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/modules.css">
+</head>
+
+<body>
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="transition-wipe">
+        <div class="marquee-track"><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span
+                class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp;
+            </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span></div>
+    </div>
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network"></canvas>
+    <object id="svg-background" data="../svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+    <nav id="main-nav">
+        <a href="../index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            <a href="../city-explorer.html" class="nav-link">Cities</a>
+            <a href="traffic.html" class="nav-link">Traffic</a>
+            <a href="waste.html" class="nav-link">Waste</a>
+            <a href="energy.html" class="nav-link">Energy</a>
+            <a href="services.html" class="nav-link active">Services</a>
+            <a href="parking.html" class="nav-link">Parking</a>
+            <a href="pulse.html" class="nav-link">Pulse</a>
+        </div>
+        <div class="nav-right"><span class="nav-clock"></span>
+            <div class="health-badge">87</div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div id="mobile-menu">
+        <a href="../dashboard.html" class="mobile-link">Dashboard</a>
+        <a href="traffic.html" class="mobile-link">Traffic</a>
+        <a href="waste.html" class="mobile-link">Waste</a>
+        <a href="energy.html" class="mobile-link">Energy</a>
+        <a href="services.html" class="mobile-link active">Services</a>
+        <a href="parking.html" class="mobile-link">Parking</a>
+        <a href="pulse.html" class="mobile-link">Pulse</a>
+    </div>
+    <div class="page-numbers">
+        <div class="page-num active">01</div>
+        <div class="page-num">02</div>
+    </div>
+
+    <div data-scroll-container id="main-content">
+
+        <!-- ═══ SECTION 01: HERO ═══ -->
+        <section class="module-hero" data-scroll-section data-section-id="hero">
+            <div class="module-content">
+                <div class="module-counter">01 — 02</div>
+                <h1 class="module-headline" data-split="hero">Citizen<br>Services</h1>
+                <p class="module-desc" data-split="data">Report issues, request municipal services, and track resolution
+                    progress — all from a single unified interface. Average resolution: 4.2 hours.</p>
+
+                <div class="module-data-row">
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Open Requests</div>
+                        <div class="module-data-card-value">156</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Resolved Today</div>
+                        <div class="module-data-card-value" style="color:var(--green)">42</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Satisfaction</div>
+                        <div class="module-data-card-value">94%</div>
+                    </div>
+                </div>
+
+                <div class="module-bottom-bar bottom-bar" style="position:relative; margin-top:var(--space-5)">
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">AVG RESPONSE</div>
+                        <div class="bottom-bar-value">18 Minutes</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">AGENTS ONLINE</div>
+                        <div class="bottom-bar-value">12 Active</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">TOP CATEGORY</div>
+                        <div class="bottom-bar-value">Road Repair</div>
+                    </div>
+                </div>
+            </div>
+            <div class="module-visual">
+                <div class="css-building">
+                    <div class="building-facade"></div>
+                    <div class="floating-receipt">
+                        <div class="receipt-line"></div>
+                        <div class="receipt-line"></div>
+                        <div class="receipt-line"></div>
+                        <div class="receipt-line"></div>
+                        <div class="receipt-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 02: SERVICE FORM ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="form">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">02 — SUBMIT</div>
+                <h2 class="text-2xl" data-split="default">New Request</h2>
+            </div>
+
+            <div class="service-form-container card" data-reveal>
+                <form id="service-form" autocomplete="off">
+                    <div style="margin-bottom:var(--space-3); position:relative">
+                        <input type="text" class="form-input" name="name" required
+                            style="width:100%; background:var(--surface-2); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:14px 16px; color:var(--text); font-family:var(--font-ui); font-size:var(--text-sm); outline:none; transition:border-color 0.3s"
+                            onfocus="this.style.borderColor='rgba(0,194,212,0.4)'"
+                            onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder=" ">
+                        <label class="form-label"
+                            style="position:absolute; left:16px; top:14px; font-family:var(--font-ui); font-size:var(--text-xs); color:var(--off-white); pointer-events:none; transition:all 0.3s; transform-origin:left">Full
+                            Name</label>
+                    </div>
+
+                    <div style="margin-bottom:var(--space-3); position:relative">
+                        <select class="form-input" name="category" required
+                            style="width:100%; background:var(--surface-2); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:14px 16px; color:var(--text); font-family:var(--font-ui); font-size:var(--text-sm); outline:none; cursor:none; transition:border-color 0.3s"
+                            onfocus="this.style.borderColor='rgba(0,194,212,0.4)'"
+                            onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="road">Road Repair</option>
+                            <option value="streetlight">Streetlight Outage</option>
+                            <option value="water">Water Supply</option>
+                            <option value="noise">Noise Complaint</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:var(--space-3); position:relative">
+                        <textarea class="form-input" name="description" required rows="4"
+                            style="width:100%; background:var(--surface-2); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:14px 16px; color:var(--text); font-family:var(--font-ui); font-size:var(--text-sm); outline:none; resize:vertical; transition:border-color 0.3s"
+                            onfocus="this.style.borderColor='rgba(0,194,212,0.4)'"
+                            onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder=" "></textarea>
+                        <label class="form-label"
+                            style="position:absolute; left:16px; top:14px; font-family:var(--font-ui); font-size:var(--text-xs); color:var(--off-white); pointer-events:none; transition:all 0.3s; transform-origin:left">Description</label>
+                    </div>
+
+                    <div style="margin-bottom:var(--space-3)">
+                        <div class="form-label"
+                            style="font-family:var(--font-ui); font-size:var(--text-xs); color:var(--off-white); margin-bottom:var(--space-1); letter-spacing:0.1em; text-transform:uppercase">
+                            Drop a pin on the map</div>
+                        <div class="map-pin-area">
+                            <div
+                                style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0.2; font-family:var(--font-ui); font-size:var(--text-xs); letter-spacing:0.1em; text-transform:uppercase; pointer-events:none">
+                                Click to drop pin</div>
+                        </div>
+                    </div>
+
+                    <div class="submit-btn-wrapper">
+                        <button type="button" id="submit-btn" class="submit-btn">
+                            <span class="btn-label">SUBMIT REQUEST</span>
+                            <div class="btn-spinner">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="15" />
+                                </svg>
+                            </div>
+                            <div class="btn-check">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path d="M5 13 L10 18 L19 6" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="../js/global.js"></script>
+    <script src="../js/services.js"></script>
+</body>
+
+</html>

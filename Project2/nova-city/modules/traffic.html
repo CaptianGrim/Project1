@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — Traffic & Transport</title>
+    <meta name="description"
+        content="Real-time traffic flow, signal control, and transit tracking across the Nova City grid.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/modules.css">
+</head>
+
+<body>
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <div id="transition-wipe">
+        <div class="marquee-track"><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span
+                class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp;
+            </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span></div>
+    </div>
+
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network background"></canvas>
+    <object id="svg-background" data="../svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+    <nav id="main-nav">
+        <a href="../index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            <a href="../city-explorer.html" class="nav-link">Cities</a>
+            <a href="traffic.html" class="nav-link active">Traffic</a>
+            <a href="waste.html" class="nav-link">Waste</a>
+            <a href="energy.html" class="nav-link">Energy</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="parking.html" class="nav-link">Parking</a>
+            <a href="pulse.html" class="nav-link">Pulse</a>
+        </div>
+        <div class="nav-right">
+            <span class="nav-clock"></span>
+            <div class="health-badge">87</div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div id="mobile-menu">
+        <a href="../dashboard.html" class="mobile-link">Dashboard</a>
+        <a href="traffic.html" class="mobile-link active">Traffic</a>
+        <a href="waste.html" class="mobile-link">Waste</a>
+        <a href="energy.html" class="mobile-link">Energy</a>
+        <a href="services.html" class="mobile-link">Services</a>
+        <a href="parking.html" class="mobile-link">Parking</a>
+        <a href="pulse.html" class="mobile-link">Pulse</a>
+    </div>
+
+    <div class="page-numbers">
+        <div class="page-num active">01</div>
+        <div class="page-num">02</div>
+        <div class="page-num">03</div>
+    </div>
+
+    <div data-scroll-container id="main-content">
+
+        <!-- ═══ SECTION 01: HERO ═══ -->
+        <section class="module-hero" data-scroll-section data-section-id="hero">
+            <div class="module-content">
+                <div class="module-counter">01 — 03</div>
+                <h1 class="module-headline" data-split="hero">Traffic &<br>Transport</h1>
+                <p class="module-desc" data-split="data">Monitor real-time traffic flow across 142 intersections,
+                    control signal timing, and track public transit in a unified command view.</p>
+
+                <div class="module-data-row">
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Congestion</div>
+                        <div class="module-data-card-value" style="color:var(--amber)">Medium</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Vehicles</div>
+                        <div class="module-data-card-value">14,289</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Avg Speed</div>
+                        <div class="module-data-card-value">38 km/h</div>
+                    </div>
+                </div>
+
+                <div class="module-bottom-bar bottom-bar" style="position:relative; margin-top:var(--space-5)">
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">INTERSECTIONS</div>
+                        <div class="bottom-bar-value">142 Active</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">CAMERAS</div>
+                        <div class="bottom-bar-value">320 Live Feeds</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">INCIDENTS</div>
+                        <div class="bottom-bar-value">3 Reported</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-visual">
+                <canvas id="traffic-canvas" role="img" aria-label="3D traffic intersection visualization"></canvas>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 02: ROAD STATUS ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="roads">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">02 — ROAD STATUS</div>
+                <h2 class="text-2xl" data-split="default">Corridor Health</h2>
+            </div>
+
+            <div class="road-grid">
+                <div class="road-card">
+                    <div class="road-card-name">Main Street Corridor</div>
+                    <div class="road-card-status clear">Clear</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">Highway 7 Bypass</div>
+                    <div class="road-card-status moderate">Moderate</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">Central Avenue</div>
+                    <div class="road-card-status congested">Congested</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">River Road Bridge</div>
+                    <div class="road-card-status clear">Clear</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">Industrial Ring</div>
+                    <div class="road-card-status moderate">Moderate</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">University Drive</div>
+                    <div class="road-card-status clear">Clear</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">Market Square</div>
+                    <div class="road-card-status congested">Congested</div>
+                </div>
+                <div class="road-card">
+                    <div class="road-card-name">Park Lane</div>
+                    <div class="road-card-status clear">Clear</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 03: SIGNAL SIMULATOR ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="signals">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">03 — SIGNAL CONTROL</div>
+                <h2 class="text-2xl" data-split="default">Traffic Signals</h2>
+            </div>
+
+            <div class="traffic-signals-container">
+                <div class="traffic-signal-group">
+                    <div class="traffic-light-housing">
+                        <div class="traffic-bulb red-bulb active"></div>
+                        <div class="traffic-bulb amber-bulb"></div>
+                        <div class="traffic-bulb green-bulb"></div>
+                    </div>
+                    <div class="traffic-signal-label">Main & 5th</div>
+                </div>
+                <div class="traffic-signal-group">
+                    <div class="traffic-light-housing">
+                        <div class="traffic-bulb red-bulb"></div>
+                        <div class="traffic-bulb amber-bulb"></div>
+                        <div class="traffic-bulb green-bulb active"></div>
+                    </div>
+                    <div class="traffic-signal-label">Central & Oak</div>
+                </div>
+                <div class="traffic-signal-group">
+                    <div class="traffic-light-housing">
+                        <div class="traffic-bulb red-bulb"></div>
+                        <div class="traffic-bulb amber-bulb active"></div>
+                        <div class="traffic-bulb green-bulb"></div>
+                    </div>
+                    <div class="traffic-signal-label">River & Park</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="../js/global.js"></script>
+    <script src="../js/traffic.js"></script>
+</body>
+
+</html>

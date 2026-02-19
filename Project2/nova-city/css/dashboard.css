@@ -1,0 +1,301 @@
+/* ═══════════════════════════════════════════════════
+   NOVA CITY — DASHBOARD STYLES
+   ═══════════════════════════════════════════════════ */
+
+.dashboard-hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 45vw 1fr;
+    position: relative;
+}
+
+/* ── City Map Panel ── */
+.city-map-panel {
+    position: relative;
+    height: 100vh;
+    background: var(--base);
+    overflow: hidden;
+}
+
+.city-map-panel canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.map-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, var(--void) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.map-filters {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 3;
+    display: flex;
+    gap: var(--space-1);
+}
+
+.map-filter-btn {
+    padding: 4px 12px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 100px;
+    color: var(--off-white);
+    transition: all 0.2s;
+}
+
+.map-filter-btn.active,
+.map-filter-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+}
+
+/* ── Right Panel ── */
+.dashboard-content {
+    padding: var(--space-6) var(--space-5);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dashboard-header-left .overline {
+    margin-bottom: var(--space-1);
+}
+
+.dashboard-greeting {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+}
+
+.dashboard-date {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--off-white);
+    margin-top: var(--space-1);
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+}
+
+.stats-grid .stat-card {
+    padding: var(--space-3);
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--cyan-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-2);
+    font-size: 14px;
+    color: var(--cyan);
+}
+
+.stat-icon.green {
+    background: rgba(0, 168, 86, 0.12);
+    color: var(--green);
+}
+
+.stat-icon.amber {
+    background: rgba(224, 148, 0, 0.12);
+    color: var(--amber);
+}
+
+.stat-icon.purple {
+    background: rgba(90, 40, 184, 0.12);
+    color: var(--purple);
+}
+
+.stat-change {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    margin-top: var(--space-1);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-change.up {
+    color: var(--green);
+}
+
+.stat-change.down {
+    color: var(--red);
+}
+
+/* ── Charts Grid ── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 200px !important;
+}
+
+.chart-full {
+    grid-column: 1 / -1;
+}
+
+/* ── System Status Section ── */
+.system-status-section {
+    min-height: 100vh;
+    padding: var(--space-8) var(--space-5);
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.status-card {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card:hover {
+    border-color: rgba(0, 151, 167, 0.2);
+    transform: translateY(-2px);
+}
+
+.status-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-card-title {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.status-indicator.warning {
+    background: var(--amber);
+}
+
+.status-indicator.critical {
+    background: var(--red);
+    animation: statusBlink 1s ease infinite;
+}
+
+@keyframes statusBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.status-card-value {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+}
+
+.status-card-desc {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+}
+
+.status-card-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: var(--space-1);
+}
+
+.status-card-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--cyan);
+    transition: width 1s var(--ease-out-expo);
+}
+
+.status-card-bar-fill.green {
+    background: var(--green);
+}
+
+.status-card-bar-fill.amber {
+    background: var(--amber);
+}
+
+.status-card-bar-fill.red {
+    background: var(--red);
+}
+
+/* ── Dashboard Bottom Bar ── */
+.dashboard-bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .dashboard-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .city-map-panel {
+        height: 50vh;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

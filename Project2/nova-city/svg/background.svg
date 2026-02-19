@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      .circuit-path {
+        fill: none;
+        stroke: rgba(0,194,212,0.06);
+        stroke-width: 0.8;
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+      }
+      .circuit-node {
+        fill: rgba(0,194,212,0.08);
+      }
+      .circuit-path:nth-child(1)  { animation: circuitFlow 8s linear 0s infinite; }
+      .circuit-path:nth-child(2)  { animation: circuitFlow 8s linear 0.7s infinite; }
+      .circuit-path:nth-child(3)  { animation: circuitFlow 8s linear 1.4s infinite; }
+      .circuit-path:nth-child(4)  { animation: circuitFlow 8s linear 2.1s infinite; }
+      .circuit-path:nth-child(5)  { animation: circuitFlow 8s linear 2.8s infinite; }
+      .circuit-path:nth-child(6)  { animation: circuitFlow 8s linear 3.5s infinite; }
+      .circuit-path:nth-child(7)  { animation: circuitFlow 8s linear 4.2s infinite; }
+      .circuit-path:nth-child(8)  { animation: circuitFlow 8s linear 4.9s infinite; }
+      .circuit-path:nth-child(9)  { animation: circuitFlow 8s linear 5.6s infinite; }
+      .circuit-path:nth-child(10) { animation: circuitFlow 8s linear 6.3s infinite; }
+      .circuit-path:nth-child(11) { animation: circuitFlow 8s linear 7.0s infinite; }
+      .circuit-path:nth-child(12) { animation: circuitFlow 8s linear 7.7s infinite; }
+      @keyframes circuitFlow {
+        0%   { stroke-dashoffset: 1000; opacity: 0; }
+        10%  { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+    </style>
+  </defs>
+  
+  <g class="circuit-grid">
+    <!-- Horizontal streets -->
+    <path class="circuit-path" d="M0,180 H1920"/>
+    <path class="circuit-path" d="M0,360 H1920"/>
+    <path class="circuit-path" d="M0,540 H1920"/>
+    <path class="circuit-path" d="M0,720 H1920"/>
+    <path class="circuit-path" d="M0,900 H1920"/>
+    
+    <!-- Vertical streets -->
+    <path class="circuit-path" d="M320,0 V1080"/>
+    <path class="circuit-path" d="M640,0 V1080"/>
+    <path class="circuit-path" d="M960,0 V1080"/>
+    <path class="circuit-path" d="M1280,0 V1080"/>
+    <path class="circuit-path" d="M1600,0 V1080"/>
+    
+    <!-- Highway curves -->
+    <path class="circuit-path" d="M0,100 Q480,280 960,200 T1920,300" stroke-width="1.2"/>
+    <path class="circuit-path" d="M0,800 Q640,700 1280,850 T1920,750" stroke-width="1.2"/>
+  </g>
+  
+  <!-- Intersection nodes -->
+  <g class="circuit-nodes">
+    <rect class="circuit-node" x="316" y="176" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="636" y="176" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="956" y="176" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1276" y="176" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1596" y="176" width="8" height="8" rx="1"/>
+    
+    <rect class="circuit-node" x="316" y="356" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="636" y="356" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="956" y="356" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1276" y="356" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1596" y="356" width="8" height="8" rx="1"/>
+    
+    <rect class="circuit-node" x="316" y="536" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="636" y="536" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="956" y="536" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1276" y="536" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1596" y="536" width="8" height="8" rx="1"/>
+    
+    <rect class="circuit-node" x="316" y="716" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="636" y="716" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="956" y="716" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1276" y="716" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1596" y="716" width="8" height="8" rx="1"/>
+    
+    <rect class="circuit-node" x="316" y="896" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="636" y="896" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="956" y="896" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1276" y="896" width="8" height="8" rx="1"/>
+    <rect class="circuit-node" x="1596" y="896" width="8" height="8" rx="1"/>
+  </g>
+</svg>

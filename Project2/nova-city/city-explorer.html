@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — City Explorer</title>
+    <meta name="description"
+        content="Explore detailed city data — hospitals, waste management, air quality, transportation, and emergency services across India's major cities.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/city-explorer.css">
+    <style>
+        html,
+        body {
+            overflow: auto !important;
+            overflow-x: hidden !important;
+        }
+    </style>
+</head>
+
+<body class="page-city-explorer" style="overflow: auto; overflow-x: hidden;">
+
+    <!-- Skip Nav -->
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Transition Wipe -->
+    <div id="transition-wipe">
+        <div class="marquee-track">
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        </div>
+    </div>
+
+    <!-- Three.js Background -->
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network background"></canvas>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="city-explorer.html" class="nav-link active">Cities</a>
+            <a href="modules/traffic.html" class="nav-link">Traffic</a>
+            <a href="modules/energy.html" class="nav-link">Energy</a>
+            <a href="modules/waste.html" class="nav-link">Waste</a>
+        </div>
+        <div class="nav-right">
+            <span class="nav-clock"></span>
+            <div class="health-badge">OK</div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle navigation menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="dashboard.html" class="mobile-link">Dashboard</a>
+        <a href="city-explorer.html" class="mobile-link active">Cities</a>
+        <a href="modules/traffic.html" class="mobile-link">Traffic</a>
+        <a href="modules/energy.html" class="mobile-link">Energy</a>
+        <a href="modules/waste.html" class="mobile-link">Waste</a>
+        <a href="modules/services.html" class="mobile-link">Services</a>
+        <a href="modules/parking.html" class="mobile-link">Parking</a>
+        <a href="modules/pulse.html" class="mobile-link">Pulse</a>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="city-explorer">
+
+        <!-- ═══ CITY SELECTOR ═══ -->
+        <div id="city-selector" class="city-selector">
+            <div class="city-selector-header">
+                <div class="overline" style="margin-bottom: var(--space-2)">EXPLORE</div>
+                <h1>City Explorer</h1>
+                <p>Select a city to view comprehensive data on hospitals, waste management, air quality, transportation,
+                    and emergency services.</p>
+            </div>
+
+            <div class="city-grid">
+
+                <!-- Mumbai -->
+                <div class="city-card" data-city="mumbai" data-health="82" style="--city-color: #00c2d4">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Mumbai</div>
+                            <div class="city-card-state">Maharashtra</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            82
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">20.4M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">603 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">Financial capital of India, home to Bollywood and one of the world's
+                        most dynamic cities.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+                <!-- Delhi -->
+                <div class="city-card" data-city="delhi" data-health="68" style="--city-color: #f5a623">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Delhi</div>
+                            <div class="city-card-state">NCT Delhi</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            68
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">32.9M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">1,484 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">National capital of India, blending ancient history with modern
+                        governance and vibrant culture.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+                <!-- Bangalore -->
+                <div class="city-card" data-city="bangalore" data-health="88" style="--city-color: #00e87a">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Bangalore</div>
+                            <div class="city-card-state">Karnataka</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            88
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">13.6M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">741 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">Silicon Valley of India, a global IT hub with pleasant weather and
+                        thriving startups.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+                <!-- Chennai -->
+                <div class="city-card" data-city="chennai" data-health="79" style="--city-color: #e8003d">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Chennai</div>
+                            <div class="city-card-state">Tamil Nadu</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            79
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">11.5M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">426 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">Cultural capital of South India, known for Marina Beach, temples, and
+                        the automobile industry.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+                <!-- Hyderabad -->
+                <div class="city-card" data-city="hyderabad" data-health="84" style="--city-color: #6c35de">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Hyderabad</div>
+                            <div class="city-card-state">Telangana</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            84
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">10.5M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">650 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">City of Pearls, a major IT hub with Charminar heritage and HITEC City
+                        innovation.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+                <!-- Kolkata -->
+                <div class="city-card" data-city="kolkata" data-health="75" style="--city-color: #f0f4f8">
+                    <div class="city-card-top">
+                        <div>
+                            <div class="city-card-name">Kolkata</div>
+                            <div class="city-card-state">West Bengal</div>
+                        </div>
+                        <div class="city-card-health">
+                            <svg viewBox="0 0 44 44">
+                                <circle class="health-track" cx="22" cy="22" r="18" />
+                                <circle class="health-arc" cx="22" cy="22" r="18" />
+                            </svg>
+                            75
+                        </div>
+                    </div>
+                    <div class="city-card-stats">
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Population</div>
+                            <div class="city-card-stat-value">15.1M</div>
+                        </div>
+                        <div class="city-card-stat">
+                            <div class="city-card-stat-label">Area</div>
+                            <div class="city-card-stat-value">206 km²</div>
+                        </div>
+                    </div>
+                    <div class="city-card-desc">City of Joy, cultural heart of India known for literary heritage and
+                        iconic trams.</div>
+                    <div class="city-card-explore">Explore City Data <span>→</span></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ═══ CITY DETAIL VIEW ═══ -->
+        <div id="city-detail" class="city-detail">
+
+            <!-- Header -->
+            <div class="detail-header">
+                <button class="detail-back" onclick="hideCityDetail()" aria-label="Back to city list">←</button>
+                <div>
+                    <div class="detail-city-name" id="detail-city-name">Mumbai</div>
+                    <div class="detail-city-meta" id="detail-city-meta">Maharashtra · 20.4M · 603 km²</div>
+                </div>
+                <div class="detail-health-badge">
+                    <div class="detail-health-dot"></div>
+                    <span id="detail-health-score">Health: 82/100</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="detail-tabs">
+                <button class="detail-tab active" data-tab="hospitals" onclick="switchTab('hospitals')">🏥
+                    Hospitals</button>
+                <button class="detail-tab" data-tab="waste" onclick="switchTab('waste')">♻️ Waste</button>
+                <button class="detail-tab" data-tab="air" onclick="switchTab('air')">🌬️ Air Quality</button>
+                <button class="detail-tab" data-tab="transport" onclick="switchTab('transport')">🚇 Transport</button>
+                <button class="detail-tab" data-tab="emergency" onclick="switchTab('emergency')">🚨 Emergency</button>
+            </div>
+
+            <!-- Panel: Hospitals -->
+            <div id="panel-hospitals" class="tab-panel active">
+                <div class="section-title-bar">
+                    <h3>Hospital Directory</h3>
+                    <div class="section-line"></div>
+                    <span class="section-count" id="hospitals-count">0 Hospitals</span>
+                </div>
+                <div class="data-cards" id="hospitals-grid"></div>
+            </div>
+
+            <!-- Panel: Waste Management -->
+            <div id="panel-waste" class="tab-panel">
+                <div class="section-title-bar">
+                    <h3>Waste Management</h3>
+                    <div class="section-line"></div>
+                    <span class="section-count">Live Data</span>
+                </div>
+                <div class="stat-bars" id="waste-stats"></div>
+            </div>
+
+            <!-- Panel: Air Quality -->
+            <div id="panel-air" class="tab-panel">
+                <div class="section-title-bar">
+                    <h3>Air Quality Index</h3>
+                    <div class="section-line"></div>
+                    <span class="section-count">Real-Time</span>
+                </div>
+                <div class="aqi-section">
+                    <div class="aqi-gauge-wrap">
+                        <canvas id="aqi-gauge" class="aqi-canvas" width="220" height="140"></canvas>
+                        <div class="aqi-value" id="aqi-value">0</div>
+                        <span class="aqi-status" id="aqi-status">Loading</span>
+                    </div>
+                    <div class="stat-bars" id="pollutant-stats"></div>
+                </div>
+            </div>
+
+            <!-- Panel: Transportation -->
+            <div id="panel-transport" class="tab-panel">
+                <div class="section-title-bar">
+                    <h3>Transportation Network</h3>
+                    <div class="section-line"></div>
+                    <span class="section-count">Overview</span>
+                </div>
+                <div class="transport-hero" id="transport-hero"></div>
+                <div class="section-title-bar" style="margin-top: var(--space-4)">
+                    <h3>Details</h3>
+                    <div class="section-line"></div>
+                </div>
+                <div class="stat-bars" id="transport-details"></div>
+            </div>
+
+            <!-- Panel: Emergency -->
+            <div id="panel-emergency" class="tab-panel">
+                <div class="section-title-bar">
+                    <h3>Emergency Services</h3>
+                    <div class="section-line"></div>
+                    <span class="section-count">Active</span>
+                </div>
+                <div class="emergency-hero" id="emergency-numbers"></div>
+                <div class="section-title-bar" style="margin-top: var(--space-4)">
+                    <h3>Infrastructure</h3>
+                    <div class="section-line"></div>
+                </div>
+                <div class="stat-bars" id="emergency-details"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="js/city-data.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/city-explorer.js"></script>
+</body>
+
+</html>

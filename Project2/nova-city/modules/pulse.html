@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — City Pulse</title>
+    <meta name="description" content="Real-time city heartbeat, live alert feed, and citizen engagement for Nova City.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/modules.css">
+</head>
+
+<body>
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="transition-wipe">
+        <div class="marquee-track"><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span
+                class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp;
+            </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span></div>
+    </div>
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network"></canvas>
+    <object id="svg-background" data="../svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+    <nav id="main-nav">
+        <a href="../index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            <a href="../city-explorer.html" class="nav-link">Cities</a>
+            <a href="traffic.html" class="nav-link">Traffic</a>
+            <a href="waste.html" class="nav-link">Waste</a>
+            <a href="energy.html" class="nav-link">Energy</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="parking.html" class="nav-link">Parking</a>
+            <a href="pulse.html" class="nav-link active">Pulse</a>
+        </div>
+        <div class="nav-right"><span class="nav-clock"></span>
+            <div class="health-badge">87</div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div id="mobile-menu">
+        <a href="../dashboard.html" class="mobile-link">Dashboard</a>
+        <a href="traffic.html" class="mobile-link">Traffic</a>
+        <a href="waste.html" class="mobile-link">Waste</a>
+        <a href="energy.html" class="mobile-link">Energy</a>
+        <a href="services.html" class="mobile-link">Services</a>
+        <a href="parking.html" class="mobile-link">Parking</a>
+        <a href="pulse.html" class="mobile-link active">Pulse</a>
+    </div>
+    <div class="page-numbers">
+        <div class="page-num active">01</div>
+        <div class="page-num">02</div>
+        <div class="page-num">03</div>
+    </div>
+
+    <div data-scroll-container id="main-content">
+
+        <!-- ═══ SECTION 01: HERO ═══ -->
+        <section class="module-hero" data-scroll-section data-section-id="hero">
+            <div class="module-content">
+                <div class="module-counter">01 — 03</div>
+                <h1 class="module-headline" data-split="hero">City<br>Pulse</h1>
+                <p class="module-desc" data-split="data">The heartbeat of Nova City — live alerts, system health
+                    monitoring, and real-time citizen engagement all converging in one pulsing command view.</p>
+
+                <div class="module-data-row">
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Active Alerts</div>
+                        <div class="module-data-card-value" style="color:var(--red)">12</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Systems Online</div>
+                        <div class="module-data-card-value" style="color:var(--green)">7/7</div>
+                    </div>
+                    <div class="module-data-card" data-reveal>
+                        <div class="module-data-card-label">Health Score</div>
+                        <div class="module-data-card-value">87</div>
+                    </div>
+                </div>
+
+                <div class="module-bottom-bar bottom-bar" style="position:relative; margin-top:var(--space-5)">
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">HIGH PRIORITY</div>
+                        <div class="bottom-bar-value">2 Require Action</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">UPTIME</div>
+                        <div class="bottom-bar-value">99.97%</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">LAST INCIDENT</div>
+                        <div class="bottom-bar-value">4h 22m Ago</div>
+                    </div>
+                </div>
+            </div>
+            <div class="module-visual">
+                <canvas id="pulse-canvas" role="img" aria-label="City pulse heartbeat waveform visualization"></canvas>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 02: ALERT FEED ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="alerts">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">02 — LIVE FEED</div>
+                <h2 class="text-2xl" data-split="default">Alert Stream</h2>
+            </div>
+            <div class="alert-feed">
+                <div class="feed-track"></div>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 03: CITIZEN POLL ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="poll">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">03 — ENGAGE</div>
+                <h2 class="text-2xl" data-split="default">Citizen Poll</h2>
+            </div>
+
+            <div class="poll-container" data-reveal>
+                <div class="poll-question">What should be Nova City's top infrastructure priority this quarter?</div>
+
+                <div class="poll-option">
+                    <div class="poll-bar-fill"></div>
+                    <div class="poll-option-text">
+                        <span>🚲 Expand cycling infrastructure</span>
+                        <span class="poll-percent">42%</span>
+                    </div>
+                </div>
+
+                <div class="poll-option">
+                    <div class="poll-bar-fill"></div>
+                    <div class="poll-option-text">
+                        <span>⚡ Upgrade power grid capacity</span>
+                        <span class="poll-percent">28%</span>
+                    </div>
+                </div>
+
+                <div class="poll-option">
+                    <div class="poll-bar-fill"></div>
+                    <div class="poll-option-text">
+                        <span>🌿 More green spaces & parks</span>
+                        <span class="poll-percent">18%</span>
+                    </div>
+                </div>
+
+                <div class="poll-option">
+                    <div class="poll-bar-fill"></div>
+                    <div class="poll-option-text">
+                        <span>📡 5G network expansion</span>
+                        <span class="poll-percent">12%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="../js/global.js"></script>
+    <script src="../js/pulse.js"></script>
+</body>
+
+</html>

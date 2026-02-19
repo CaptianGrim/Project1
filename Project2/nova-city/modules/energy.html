@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — Energy & Environment</title>
+    <meta name="description"
+        content="Power grid monitoring, renewable energy tracking, and environmental health metrics for Nova City.">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/modules.css">
+</head>
+
+<body>
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="transition-wipe">
+        <div class="marquee-track"><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span
+                class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp;
+            </span><span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span></div>
+    </div>
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network"></canvas>
+    <object id="svg-background" data="../svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+    <nav id="main-nav">
+        <a href="../index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            <a href="../city-explorer.html" class="nav-link">Cities</a>
+            <a href="traffic.html" class="nav-link">Traffic</a>
+            <a href="waste.html" class="nav-link">Waste</a>
+            <a href="energy.html" class="nav-link active">Energy</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="parking.html" class="nav-link">Parking</a>
+            <a href="pulse.html" class="nav-link">Pulse</a>
+        </div>
+        <div class="nav-right"><span class="nav-clock"></span>
+            <div class="health-badge">87</div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div id="mobile-menu">
+        <a href="../dashboard.html" class="mobile-link">Dashboard</a>
+        <a href="traffic.html" class="mobile-link">Traffic</a>
+        <a href="waste.html" class="mobile-link">Waste</a>
+        <a href="energy.html" class="mobile-link active">Energy</a>
+        <a href="services.html" class="mobile-link">Services</a>
+        <a href="parking.html" class="mobile-link">Parking</a>
+        <a href="pulse.html" class="mobile-link">Pulse</a>
+    </div>
+    <div class="page-numbers">
+        <div class="page-num active">01</div>
+        <div class="page-num">02</div>
+        <div class="page-num">03</div>
+    </div>
+
+    <div data-scroll-container id="main-content">
+
+        <!-- ═══ SECTION 01: HERO ═══ -->
+        <section class="module-hero" data-scroll-section data-section-id="hero">
+            <div class="module-content">
+                <div class="module-counter">01 — 03</div>
+                <h1 class="module-headline" data-split="hero">Energy &<br>Environment</h1>
+                <p class="module-desc" data-split="data">Real-time power grid monitoring, renewable energy source
+                    tracking, and comprehensive environmental health metrics across all city zones.</p>
+
+                <div class="gauge-container" data-reveal>
+                    <div class="gauge-canvas-wrapper">
+                        <canvas id="gauge-canvas" role="img" aria-label="Energy grid load gauge showing 68%"></canvas>
+                        <div class="gauge-center-text">
+                            <div class="gauge-percent">0%</div>
+                            <div class="gauge-label">Grid Load</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-bottom-bar bottom-bar" style="position:relative; margin-top:var(--space-3)">
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">CURRENT LOAD</div>
+                        <div class="bottom-bar-value">68 MW</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">RENEWABLE</div>
+                        <div class="bottom-bar-value">32% of Supply</div>
+                    </div>
+                    <div class="bottom-bar-col">
+                        <div class="bottom-bar-label">AIR QUALITY</div>
+                        <div class="bottom-bar-value">42 AQI — Good</div>
+                    </div>
+                </div>
+            </div>
+            <div class="module-visual"><canvas id="energy-canvas" role="img"
+                    aria-label="3D power grid network visualization"></canvas></div>
+        </section>
+
+        <!-- ═══ SECTION 02: POWER SOURCES ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="sources">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">02 — SOURCES</div>
+                <h2 class="text-2xl" data-split="default">Power Sources</h2>
+            </div>
+            <div class="power-sources">
+                <div class="power-source-card" data-reveal>
+                    <div class="power-source-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="8" fill="#f5a623" opacity="0.8" />
+                            <g stroke="#f5a623" stroke-width="1.5" stroke-linecap="round">
+                                <line x1="24" y1="4" x2="24" y2="12">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="8s" repeatCount="indefinite" />
+                                </line>
+                                <line x1="24" y1="36" x2="24" y2="44">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="8s" repeatCount="indefinite" />
+                                </line>
+                                <line x1="4" y1="24" x2="12" y2="24">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="8s" repeatCount="indefinite" />
+                                </line>
+                                <line x1="36" y1="24" x2="44" y2="24">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="8s" repeatCount="indefinite" />
+                                </line>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="power-source-name">Solar</div>
+                    <div class="power-source-value">12.4 MW</div>
+                </div>
+                <div class="power-source-card" data-reveal>
+                    <div class="power-source-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="4" fill="#00c2d4" />
+                            <g stroke="#00c2d4" stroke-width="1.5">
+                                <line x1="24" y1="24" x2="24" y2="6">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="3s" repeatCount="indefinite" />
+                                </line>
+                                <line x1="24" y1="24" x2="39" y2="33">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="3s" repeatCount="indefinite" />
+                                </line>
+                                <line x1="24" y1="24" x2="9" y2="33">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="3s" repeatCount="indefinite" />
+                                </line>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="power-source-name">Wind</div>
+                    <div class="power-source-value">8.7 MW</div>
+                </div>
+                <div class="power-source-card" data-reveal>
+                    <div class="power-source-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 8 L28 24 L24 20 L20 24 Z" fill="#f5a623" opacity="0.8">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s"
+                                    repeatCount="indefinite" />
+                            </path>
+                            <line x1="24" y1="24" x2="24" y2="40" stroke="#f5a623" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <div class="power-source-name">Grid</div>
+                    <div class="power-source-value">42.1 MW</div>
+                </div>
+                <div class="power-source-card" data-reveal>
+                    <div class="power-source-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <rect x="16" y="12" width="16" height="28" rx="2" stroke="#00e87a" stroke-width="1.5"
+                                fill="none" />
+                            <rect x="20" y="8" width="8" height="4" rx="1" fill="#00e87a" opacity="0.5" />
+                            <rect x="18" y="40" width="12" height="0" fill="#00e87a" opacity="0.5" rx="0">
+                                <animate attributeName="height" values="0;22;0" dur="4s" repeatCount="indefinite" />
+                                <animate attributeName="y" values="40;18;40" dur="4s" repeatCount="indefinite" />
+                            </rect>
+                        </svg>
+                    </div>
+                    <div class="power-source-name">Reserve</div>
+                    <div class="power-source-value">4.8 MW</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 03: CONSUMPTION CHART ═══ -->
+        <section class="module-section" data-scroll-section data-section-id="consumption">
+            <div class="module-section-header">
+                <div class="overline" style="margin-bottom:var(--space-2)">03 — CONSUMPTION</div>
+                <h2 class="text-2xl" data-split="default">Energy Over Time</h2>
+            </div>
+            <div class="chart-container" style="max-width:800px">
+                <canvas id="energy-line-chart" style="width:100%; height:250px" role="img"
+                    aria-label="Energy consumption line chart drawn on scroll"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="../js/global.js"></script>
+    <script src="../js/energy.js"></script>
+</body>
+
+</html>

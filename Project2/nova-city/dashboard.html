@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova City — Dashboard</title>
+    <meta name="description"
+        content="Nova City central command hub — live city map, key metrics, and real-time system health monitoring.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <a class="skip-nav" href="#main-content">Skip to content</a>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Transition Wipe -->
+    <div id="transition-wipe">
+        <div class="marquee-track">
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+            <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        </div>
+    </div>
+
+    <canvas id="bg-canvas" role="img" aria-label="Animated particle network background"></canvas>
+    <object id="svg-background" data="svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="index.html" class="nav-brand">NOVA CITY</a>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="city-explorer.html" class="nav-link">Cities</a>
+            <a href="modules/traffic.html" class="nav-link">Traffic</a>
+            <a href="modules/waste.html" class="nav-link">Waste</a>
+            <a href="modules/energy.html" class="nav-link">Energy</a>
+            <a href="modules/services.html" class="nav-link">Services</a>
+            <a href="modules/parking.html" class="nav-link">Parking</a>
+            <a href="modules/pulse.html" class="nav-link">Pulse</a>
+        </div>
+        <div class="nav-right">
+            <span class="nav-clock"></span>
+            <div class="health-badge">87</div>
+            <div class="nav-notification">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+            </div>
+        </div>
+        <button class="nav-hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu">
+        <a href="dashboard.html" class="mobile-link active">Dashboard</a>
+        <a href="modules/traffic.html" class="mobile-link">Traffic</a>
+        <a href="modules/waste.html" class="mobile-link">Waste</a>
+        <a href="modules/energy.html" class="mobile-link">Energy</a>
+        <a href="modules/services.html" class="mobile-link">Services</a>
+        <a href="modules/parking.html" class="mobile-link">Parking</a>
+        <a href="modules/pulse.html" class="mobile-link">Pulse</a>
+    </div>
+
+    <!-- Page Numbers -->
+    <div class="page-numbers">
+        <div class="page-num active">01</div>
+        <div class="page-num">02</div>
+        <div class="page-num">03</div>
+    </div>
+
+    <!-- Main Content -->
+    <div data-scroll-container id="main-content">
+
+        <!-- ═══ SECTION 01: CITY OVERVIEW ═══ -->
+        <section class="dashboard-hero" data-scroll-section data-section-id="overview">
+            <div class="city-map-panel">
+                <canvas id="city-map-canvas" role="img" aria-label="3D overhead city map visualization"></canvas>
+                <div class="map-vignette"></div>
+                <div class="map-filters">
+                    <button class="map-filter-btn active">All</button>
+                    <button class="map-filter-btn">Traffic</button>
+                    <button class="map-filter-btn">Energy</button>
+                    <button class="map-filter-btn">Safety</button>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-header">
+                    <div class="dashboard-header-left">
+                        <div class="overline">CITY OVERVIEW</div>
+                        <h1 class="dashboard-greeting" data-split="hero">Good Evening</h1>
+                        <div class="dashboard-date" id="dashboard-date"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card" data-reveal>
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-card-number">01</div>
+                        <div class="stat-card-title">Active Sensors</div>
+                        <div class="stat-card-value" data-target="2847" data-suffix="">0</div>
+                        <div class="stat-change up">↑ 12% from yesterday</div>
+                    </div>
+                    <div class="stat-card" data-reveal>
+                        <div class="stat-icon green">🌿</div>
+                        <div class="stat-card-number">02</div>
+                        <div class="stat-card-title">Air Quality Index</div>
+                        <div class="stat-card-value" data-target="42" data-suffix=" AQI">0</div>
+                        <div class="stat-change up">↑ Good quality</div>
+                    </div>
+                    <div class="stat-card" data-reveal>
+                        <div class="stat-icon amber">🚗</div>
+                        <div class="stat-card-number">03</div>
+                        <div class="stat-card-title">Traffic Flow</div>
+                        <div class="stat-card-value" data-target="78" data-suffix="%">0</div>
+                        <div class="stat-change down">↓ 3% congestion rise</div>
+                    </div>
+                    <div class="stat-card" data-reveal>
+                        <div class="stat-icon purple">📊</div>
+                        <div class="stat-card-number">04</div>
+                        <div class="stat-card-title">Grid Load</div>
+                        <div class="stat-card-value" data-target="68" data-suffix=" MW">0</div>
+                        <div class="stat-change up">↑ Normal range</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-container chart-full">
+                        <div class="chart-title">Energy Consumption — 24h</div>
+                        <canvas id="chart-line" style="width:100%; height:200px" role="img"
+                            aria-label="Line chart showing energy consumption over 24 hours"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-title">Waste by Zone</div>
+                        <canvas id="chart-bar" style="width:100%; height:200px" role="img"
+                            aria-label="Bar chart showing waste collection per zone"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-title">Transport Split</div>
+                        <canvas id="chart-donut" style="width:100%; height:200px" role="img"
+                            aria-label="Donut chart showing transportation mode distribution"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-bottom-bar bottom-bar">
+                <div class="bottom-bar-col" data-reveal>
+                    <div class="bottom-bar-label">SYSTEMS</div>
+                    <div class="bottom-bar-value">7/7 Online</div>
+                </div>
+                <div class="bottom-bar-col" data-reveal>
+                    <div class="bottom-bar-label">ALERTS</div>
+                    <div class="bottom-bar-value">3 Active Notifications</div>
+                </div>
+                <div class="bottom-bar-col" data-reveal>
+                    <div class="bottom-bar-label">LAST SYNC</div>
+                    <div class="bottom-bar-value">12 seconds ago</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SECTION 02: LIVE METRICS ═══ -->
+        <section class="system-status-section" data-scroll-section data-section-id="metrics">
+            <div class="overline" style="margin-bottom: var(--space-2)">LIVE METRICS</div>
+            <h2 class="text-2xl" data-split="default">System Health</h2>
+
+            <div class="status-grid">
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Traffic & Transport</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="status-card-value">94%</div>
+                    <div class="status-card-desc">Flow efficiency across 142 intersections</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill green" data-fill="94"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Waste Management</div>
+                        <div class="status-indicator warning"></div>
+                    </div>
+                    <div class="status-card-value">67%</div>
+                    <div class="status-card-desc">Average bin capacity — collection scheduled</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill amber" data-fill="67"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Energy Grid</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="status-card-value">68 MW</div>
+                    <div class="status-card-desc">Current load — 32% renewable sourced</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill" data-fill="68"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Citizen Services</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="status-card-value">156</div>
+                    <div class="status-card-desc">Open requests — avg resolution 4.2h</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill green" data-fill="82"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Smart Parking</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="status-card-value">73%</div>
+                    <div class="status-card-desc">Spaces occupied — 842 available</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill" data-fill="73"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">City Pulse</div>
+                        <div class="status-indicator critical"></div>
+                    </div>
+                    <div class="status-card-value">12</div>
+                    <div class="status-card-desc">Active alerts — 2 high priority</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill red" data-fill="45"></div>
+                    </div>
+                </div>
+
+                <div class="status-card card" data-reveal>
+                    <div class="status-card-header">
+                        <div class="status-card-title">Environmental</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="status-card-value">42 AQI</div>
+                    <div class="status-card-desc">Air quality good — UV index moderate</div>
+                    <div class="status-card-bar">
+                        <div class="status-card-bar-fill green" data-fill="88"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="js/global.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Set date
+        document.getElementById('dashboard-date').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        })
+    </script>
+</body>
+
+</html>

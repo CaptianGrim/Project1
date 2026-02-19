@@ -1,0 +1,765 @@
+/* ═══════════════════════════════════════════════════
+   NOVA CITY — CITY EXPLORER STYLES
+   City selector grid, detail panels, tabs, data cards
+   ═══════════════════════════════════════════════════ */
+
+/* ── City Explorer Layout ── */
+.city-explorer {
+    min-height: 100vh;
+    position: relative;
+    padding-top: 80px;
+}
+
+/* ── City Selector Grid ── */
+.city-selector {
+    padding: var(--space-8) var(--space-5);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.city-selector-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.city-selector-header h1 {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+    margin-bottom: var(--space-2);
+}
+
+.city-selector-header p {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--off-white);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.city-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+/* ── City Card ── */
+.city-card {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: var(--space-5);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+    will-change: transform;
+}
+
+.city-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--city-color, var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-expo);
+}
+
+.city-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 151, 167, 0.04), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.city-card:hover {
+    border-color: rgba(0, 0, 0, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.city-card:hover::before {
+    transform: scaleX(1);
+}
+
+.city-card:hover::after {
+    opacity: 1;
+}
+
+.city-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-4);
+}
+
+.city-card-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+}
+
+.city-card-state {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+}
+
+.city-card-health {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.city-card-health svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.city-card-health svg circle {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.city-card-health .health-track {
+    stroke: rgba(0, 0, 0, 0.08);
+}
+
+.city-card-health .health-arc {
+    stroke: var(--city-color, var(--cyan));
+    transition: stroke-dashoffset 1.2s var(--ease-out-expo);
+}
+
+.city-card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.city-card-stat {
+    padding: var(--space-2);
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.city-card-stat-label {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    opacity: 0.6;
+    margin-bottom: 2px;
+}
+
+.city-card-stat-value {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--white);
+    font-weight: 500;
+}
+
+.city-card-desc {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    line-height: 1.6;
+    margin-bottom: var(--space-3);
+    opacity: 0.7;
+}
+
+.city-card-explore {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--city-color, var(--cyan));
+    transition: gap 0.3s var(--ease-out-expo);
+}
+
+.city-card:hover .city-card-explore {
+    gap: 14px;
+}
+
+/* ── City Detail View ── */
+.city-detail {
+    display: none;
+    padding: 0 var(--space-5);
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: detailFadeIn 0.6s var(--ease-out-expo) forwards;
+}
+
+.city-detail.active {
+    display: block;
+}
+
+@keyframes detailFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Detail Header ── */
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.detail-back {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 18px;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-spring);
+    flex-shrink: 0;
+}
+
+.detail-back:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: var(--cyan);
+    transform: scale(1.08);
+}
+
+.detail-city-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+}
+
+.detail-city-meta {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+}
+
+.detail-health-badge {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    color: var(--off-white);
+}
+
+.detail-health-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: healthPulse 2s ease-in-out infinite;
+}
+
+@keyframes healthPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ── Tabs ── */
+.detail-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: var(--space-5);
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.detail-tab {
+    flex: 1;
+    padding: 12px 16px;
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    background: transparent;
+    border-radius: 10px;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.detail-tab:hover {
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.detail-tab.active {
+    color: var(--white);
+    background: var(--surface-2);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Tab Panels ── */
+.tab-panel {
+    display: none;
+    animation: panelFadeIn 0.4s var(--ease-out-expo) forwards;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Data Cards Grid ── */
+.data-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.data-card {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: var(--space-4);
+    transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+}
+
+.data-card:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.data-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-3);
+}
+
+.data-card-title {
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.data-card-badge {
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    font-weight: 500;
+}
+
+.data-card-badge.govt {
+    background: rgba(0, 151, 167, 0.12);
+    color: var(--cyan);
+    border: 1px solid rgba(0, 151, 167, 0.2);
+}
+
+.data-card-badge.private {
+    background: rgba(90, 40, 184, 0.12);
+    color: var(--purple);
+    border: 1px solid rgba(90, 40, 184, 0.2);
+}
+
+.data-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+}
+
+.data-card-row:last-child {
+    border-bottom: none;
+}
+
+.data-card-row-label {
+    color: var(--off-white);
+    font-size: var(--text-xs);
+}
+
+.data-card-row-value {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.data-card-rating {
+    display: flex;
+    gap: 2px;
+    margin-top: var(--space-2);
+}
+
+.data-card-star {
+    width: 14px;
+    height: 14px;
+    color: var(--amber);
+}
+
+.data-card-star.empty {
+    opacity: 0.2;
+}
+
+/* ── Stat Bar ── */
+.stat-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.stat-bar-item {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: var(--space-3) var(--space-4);
+}
+
+.stat-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.stat-bar-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.stat-bar-value {
+    font-family: var(--font-ui);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--white);
+}
+
+.stat-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--cyan);
+    transition: width 1.2s var(--ease-out-expo);
+    width: 0;
+    position: relative;
+}
+
+.stat-bar-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 12px;
+    background: inherit;
+    filter: blur(4px);
+    border-radius: 50%;
+}
+
+.stat-bar-fill.green {
+    background: var(--green);
+}
+
+.stat-bar-fill.amber {
+    background: var(--amber);
+}
+
+.stat-bar-fill.red {
+    background: var(--red);
+}
+
+.stat-bar-fill.purple {
+    background: var(--purple);
+}
+
+/* ── AQI Gauge ── */
+.aqi-section {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.aqi-gauge-wrap {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.aqi-canvas {
+    width: 220px;
+    height: 140px;
+}
+
+.aqi-value {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    line-height: 1;
+}
+
+.aqi-status {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+}
+
+.aqi-status.good {
+    background: rgba(0, 168, 86, 0.12);
+    color: var(--green);
+    border: 1px solid rgba(0, 168, 86, 0.2);
+}
+
+.aqi-status.moderate {
+    background: rgba(224, 148, 0, 0.12);
+    color: var(--amber);
+    border: 1px solid rgba(224, 148, 0, 0.2);
+}
+
+.aqi-status.unhealthy {
+    background: rgba(208, 0, 53, 0.12);
+    color: var(--red);
+    border: 1px solid rgba(208, 0, 53, 0.2);
+}
+
+.aqi-status.very-unhealthy {
+    background: rgba(90, 40, 184, 0.12);
+    color: var(--purple);
+    border: 1px solid rgba(90, 40, 184, 0.2);
+}
+
+/* ── Transport Grid ── */
+.transport-hero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.transport-stat {
+    background: var(--surface);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: var(--space-4);
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+}
+
+.transport-stat:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+}
+
+.transport-stat-icon {
+    font-size: 28px;
+    margin-bottom: var(--space-2);
+}
+
+.transport-stat-value {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    margin-bottom: 4px;
+}
+
+.transport-stat-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ── Emergency Grid ── */
+.emergency-hero {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.emergency-number-card {
+    background: linear-gradient(135deg, rgba(208, 0, 53, 0.08) 0%, var(--surface) 100%);
+    border: 1px solid rgba(208, 0, 53, 0.15);
+    border-radius: 16px;
+    padding: var(--space-5);
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s var(--ease-spring);
+}
+
+.emergency-number-card:hover {
+    border-color: rgba(208, 0, 53, 0.3);
+    transform: translateY(-3px);
+}
+
+.emergency-number {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.emergency-label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ── Section Title ── */
+.section-title-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.section-title-bar h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+}
+
+.section-title-bar .section-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.section-title-bar .section-count {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+    .city-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .aqi-section {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-hero {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .city-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-tabs {
+        flex-wrap: wrap;
+    }
+
+    .detail-tab {
+        flex: unset;
+        width: calc(50% - 2px);
+    }
+
+    .emergency-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .data-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-bars {
+        grid-template-columns: 1fr;
+    }
+
+    .city-selector-header h1 {
+        font-size: var(--text-2xl);
+    }
+
+    .detail-city-name {
+        font-size: var(--text-xl);
+    }
+
+    .detail-header {
+        flex-wrap: wrap;
+    }
+}

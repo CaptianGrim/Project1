@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova City — The City Thinks With You</title>
+  <meta name="description"
+    content="Nova City Dashboard is a centralized intelligence platform connecting every urban system in one living interface.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+
+  <!-- Skip Nav -->
+  <a class="skip-nav" href="#main-content">Skip to content</a>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-marquee">
+      <div class="marquee-track">
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+        <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+      </div>
+    </div>
+    <div class="loader-bottom">
+      <div class="loader-counter">
+        <div class="digit">
+          <div class="digit-inner">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+          </div>
+        </div>
+        <div class="digit">
+          <div class="digit-inner">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+          </div>
+        </div>
+        <div class="digit">
+          <div class="digit-inner">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+          </div>
+        </div>
+      </div>
+      <div class="loader-label">LOADING CITY DATA</div>
+    </div>
+    <div class="loader-progress"></div>
+  </div>
+
+  <!-- Transition Wipe -->
+  <div id="transition-wipe">
+    <div class="marquee-track">
+      <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+      <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+      <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+      <span class="marquee-text">NOVA CITY &nbsp;·&nbsp; </span>
+    </div>
+  </div>
+
+  <!-- Three.js Background -->
+  <canvas id="bg-canvas" role="img" aria-label="Animated particle network background"></canvas>
+
+  <!-- SVG Background -->
+  <object id="svg-background" data="svg/background.svg" type="image/svg+xml" aria-hidden="true"></object>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <span class="scroll-indicator-text">SCROLL</span>
+    <span class="scroll-indicator-line"></span>
+  </div>
+
+  <!-- Main Content -->
+  <div data-scroll-container id="main-content">
+
+    <!-- ═══ SECTION 1: HERO ═══ -->
+    <section class="hero-section section-full" data-section-id="hero">
+      <div class="hero-visual" data-scroll data-scroll-speed="-1.5">
+        <canvas id="hero-city-canvas" role="img" aria-label="3D isometric city visualization"></canvas>
+      </div>
+
+      <div class="hero-content" data-scroll data-scroll-speed="0.5">
+        <div class="hero-counter">01 — 01</div>
+
+        <h1 class="hero-headline" data-split="hero">
+          <span class="line">THE CITY</span>
+          <span class="line">THINKS</span>
+          <span class="line">WITH YOU</span>
+        </h1>
+
+        <div class="hero-rule"></div>
+
+        <p class="hero-body" data-split="data" data-split-delay="1.6">
+          Nova City Dashboard is a centralized intelligence platform
+          connecting every urban system — traffic, waste, energy,
+          safety — in one living interface.
+        </p>
+
+        <a href="dashboard.html" class="cta-link">
+          ENTER DASHBOARD <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="hero-bottom-bar bottom-bar">
+        <div class="bottom-bar-col hero-bottom-col">
+          <div class="bottom-bar-label">THE GRID</div>
+          <div class="bottom-bar-value">7 City Systems Connected</div>
+        </div>
+        <div class="bottom-bar-col hero-bottom-col">
+          <div class="bottom-bar-label">THE DATA</div>
+          <div class="bottom-bar-value">Real-Time Intelligence</div>
+        </div>
+        <div class="bottom-bar-col hero-bottom-col">
+          <div class="bottom-bar-label">THE FUTURE</div>
+          <div class="bottom-bar-value">Zero Backend. Pure Frontend.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 2: PLATFORM ═══ -->
+    <section class="platform-section section-full" data-section-id="platform">
+      <div class="reactive-bg"></div>
+      <div class="platform-bg-num" data-scroll data-scroll-speed="-1">02</div>
+
+      <div class="platform-content" data-scroll data-scroll-speed="0.5">
+        <div class="overline" style="margin-bottom: var(--space-3)">THE PLATFORM</div>
+        <h2 class="text-3xl" data-split="default" style="margin-bottom: var(--space-4)">
+          One Platform.<br>Every City System.
+        </h2>
+        <div class="platform-body">
+          <p data-split="data">Seven interconnected modules form the nervous system of Nova City — each one a real-time
+            window into a critical urban function.</p>
+          <p data-split="data">From traffic flow to energy consumption, waste collection to citizen services, every data
+            point converges into a single, unified intelligence layer.</p>
+          <p data-split="data">No backend. No API. Pure frontend simulation demonstrating what the future of civic
+            technology could look like.</p>
+        </div>
+
+        <div class="platform-tags">
+          <span class="pill">Real-Time Data</span>
+          <span class="pill">7 Modules</span>
+          <span class="pill">3D Visualizations</span>
+          <span class="pill">Zero Latency</span>
+        </div>
+      </div>
+
+      <div class="platform-bottom-bar bottom-bar">
+        <div class="bottom-bar-col" data-reveal>
+          <div class="bottom-bar-label">MODULES</div>
+          <div class="bottom-bar-value">7 Active Systems</div>
+        </div>
+        <div class="bottom-bar-col" data-reveal>
+          <div class="bottom-bar-label">COVERAGE</div>
+          <div class="bottom-bar-value">100% City Grid</div>
+        </div>
+        <div class="bottom-bar-col" data-reveal>
+          <div class="bottom-bar-label">UPTIME</div>
+          <div class="bottom-bar-value">99.97% Availability</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 3: MODULE SHOWCASE ═══ -->
+    <section class="modules-section" data-section-id="modules">
+      <div class="modules-header">
+        <div class="overline" style="margin-bottom: var(--space-2)">EXPLORE</div>
+        <h2 class="text-2xl" data-split="default">City Modules</h2>
+      </div>
+
+      <div class="modules-track-wrapper">
+        <div class="modules-track">
+
+          <!-- Dashboard -->
+          <div class="module-card card" data-module="dashboard">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <rect x="30" y="30" width="140" height="140" rx="8" stroke="rgba(0,194,212,0.3)" stroke-width="0.5" />
+                <circle cx="60" cy="60" r="4" fill="#00c2d4" opacity="0.8" data-anim
+                  style="animation: pulse 2s ease-in-out infinite" />
+                <circle cx="100" cy="80" r="3" fill="#00c2d4" opacity="0.5" data-anim
+                  style="animation: pulse 2s ease-in-out 0.3s infinite" />
+                <circle cx="140" cy="60" r="4" fill="#00e87a" opacity="0.6" data-anim
+                  style="animation: pulse 2s ease-in-out 0.6s infinite" />
+                <circle cx="80" cy="120" r="3" fill="#f5a623" opacity="0.5" data-anim
+                  style="animation: pulse 2s ease-in-out 0.9s infinite" />
+                <circle cx="130" cy="140" r="4" fill="#00c2d4" opacity="0.7" data-anim
+                  style="animation: pulse 2s ease-in-out 1.2s infinite" />
+                <line x1="60" y1="60" x2="100" y2="80" stroke="rgba(0,194,212,0.15)" stroke-width="0.5" />
+                <line x1="100" y1="80" x2="140" y2="60" stroke="rgba(0,194,212,0.15)" stroke-width="0.5" />
+                <line x1="80" y1="120" x2="130" y2="140" stroke="rgba(0,194,212,0.15)" stroke-width="0.5" />
+                <line x1="100" y1="80" x2="80" y2="120" stroke="rgba(0,194,212,0.15)" stroke-width="0.5" />
+                <style>
+                  @keyframes pulse {
+
+                    0%,
+                    100% {
+                      r: 3;
+                      opacity: 0.5
+                    }
+
+                    50% {
+                      r: 5;
+                      opacity: 1
+                    }
+                  }
+                </style>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Dashboard</div>
+              <div class="module-card-desc">The central command hub. Live city map, key metrics, and system health at a
+                glance.</div>
+              <a href="dashboard.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Traffic -->
+          <div class="module-card card" data-module="traffic">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <path d="M20,160 Q60,140 100,150 T180,140" stroke="rgba(245,166,35,0.4)" stroke-width="1.5" fill="none"
+                  stroke-dasharray="4 4" />
+                <path d="M20,120 Q80,100 140,120 T180,100" stroke="rgba(245,166,35,0.3)" stroke-width="1" fill="none" />
+                <circle r="4" fill="#f5a623" data-anim style="animation: moveDot 3s linear infinite">
+                  <animateMotion dur="3s" repeatCount="indefinite" path="M20,160 Q60,140 100,150 T180,140" />
+                </circle>
+                <circle r="3" fill="#f5a623" opacity="0.6" data-anim style="animation: moveDot 4s linear infinite">
+                  <animateMotion dur="4s" repeatCount="indefinite" path="M20,120 Q80,100 140,120 T180,100" />
+                </circle>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Traffic & Transport</div>
+              <div class="module-card-desc">Real-time traffic flow, signal control, and transit tracking across the city
+                grid.</div>
+              <a href="modules/traffic.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Waste -->
+          <div class="module-card card" data-module="waste">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <rect x="60" y="60" width="80" height="100" rx="6" stroke="rgba(0,232,122,0.4)" stroke-width="1" />
+                <rect x="70" y="60" width="60" height="10" rx="3" fill="rgba(0,232,122,0.2)" />
+                <rect x="68" y="160" width="64" height="0" fill="rgba(0,232,122,0.3)" rx="0" data-anim>
+                  <animate attributeName="height" values="0;80;0" dur="3s" repeatCount="indefinite" />
+                  <animate attributeName="y" values="160;80;160" dur="3s" repeatCount="indefinite" />
+                </rect>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Waste Management</div>
+              <div class="module-card-desc">Smart bin monitoring, collection scheduling, and recycling intelligence.
+              </div>
+              <a href="modules/waste.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Energy -->
+          <div class="module-card card" data-module="energy">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="60" stroke="rgba(0,194,212,0.15)" stroke-width="1" />
+                <path d="M100,40 A60,60 0 1,1 40,100" stroke="#00c2d4" stroke-width="3" stroke-linecap="round"
+                  fill="none" stroke-dasharray="280" data-anim>
+                  <animate attributeName="stroke-dashoffset" values="280;60;280" dur="3s" repeatCount="indefinite" />
+                </path>
+                <circle cx="100" cy="100" r="3" fill="#00c2d4" />
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Energy & Environment</div>
+              <div class="module-card-desc">Power grid monitoring, renewable tracking, and environmental health metrics.
+              </div>
+              <a href="modules/energy.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div class="module-card card" data-module="services">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <rect x="40" y="50" width="120" height="100" rx="6" stroke="rgba(108,53,222,0.3)" stroke-width="1" />
+                <line x1="50" y1="80" x2="130" y2="80" stroke="rgba(108,53,222,0.2)" stroke-width="1" />
+                <line x1="50" y1="100" x2="110" y2="100" stroke="rgba(108,53,222,0.2)" stroke-width="1" />
+                <line x1="50" y1="120" x2="90" y2="120" stroke="rgba(108,53,222,0.2)" stroke-width="1" />
+                <rect x="120" y="130" width="30" height="12" rx="3" fill="rgba(108,53,222,0.3)" data-anim>
+                  <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite" />
+                </rect>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Citizen Services</div>
+              <div class="module-card-desc">Service requests, civic engagement, and community feedback in one place.
+              </div>
+              <a href="modules/services.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Parking -->
+          <div class="module-card card" data-module="parking">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <g>
+                  <rect x="30" y="50" width="25" height="40" rx="2" fill="rgba(0,232,122,0.2)" data-anim>
+                    <animate attributeName="fill" values="rgba(0,232,122,0.2);rgba(232,0,61,0.3);rgba(0,232,122,0.2)"
+                      dur="5s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="60" y="50" width="25" height="40" rx="2" fill="rgba(232,0,61,0.3)" />
+                  <rect x="90" y="50" width="25" height="40" rx="2" fill="rgba(0,232,122,0.2)" />
+                  <rect x="120" y="50" width="25" height="40" rx="2" fill="rgba(0,232,122,0.2)" data-anim>
+                    <animate attributeName="fill" values="rgba(0,232,122,0.2);rgba(245,166,35,0.3);rgba(0,232,122,0.2)"
+                      dur="7s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="150" y="50" width="25" height="40" rx="2" fill="rgba(0,194,212,0.3)" />
+                  <rect x="30" y="110" width="25" height="40" rx="2" fill="rgba(232,0,61,0.3)" />
+                  <rect x="60" y="110" width="25" height="40" rx="2" fill="rgba(0,232,122,0.2)" />
+                  <rect x="90" y="110" width="25" height="40" rx="2" fill="rgba(232,0,61,0.3)" data-anim>
+                    <animate attributeName="fill" values="rgba(232,0,61,0.3);rgba(0,232,122,0.2);rgba(232,0,61,0.3)"
+                      dur="6s" repeatCount="indefinite" />
+                  </rect>
+                  <rect x="120" y="110" width="25" height="40" rx="2" fill="rgba(0,232,122,0.2)" />
+                  <rect x="150" y="110" width="25" height="40" rx="2" fill="rgba(245,166,35,0.3)" />
+                </g>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">Smart Parking</div>
+              <div class="module-card-desc">Live parking availability, EV charging, fee estimation, and space booking.
+              </div>
+              <a href="modules/parking.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+          <!-- Pulse -->
+          <div class="module-card card" data-module="pulse">
+            <div class="module-card-icon">
+              <svg viewBox="0 0 200 200" fill="none">
+                <path d="M20,100 L50,100 L60,60 L80,140 L100,80 L120,120 L140,90 L160,100 L180,100" stroke="#e8003d"
+                  stroke-width="1.5" fill="none" opacity="0.6" data-anim>
+                  <animate attributeName="d"
+                    values="M20,100 L50,100 L60,60 L80,140 L100,80 L120,120 L140,90 L160,100 L180,100;M20,100 L50,100 L60,80 L80,120 L100,70 L120,130 L140,85 L160,100 L180,100;M20,100 L50,100 L60,60 L80,140 L100,80 L120,120 L140,90 L160,100 L180,100"
+                    dur="2s" repeatCount="indefinite" />
+                </path>
+                <path d="M20,100 L50,100 L60,70 L80,130 L100,90 L120,110 L140,95 L160,100 L180,100" stroke="#6c35de"
+                  stroke-width="1" fill="none" opacity="0.4" data-anim>
+                  <animate attributeName="d"
+                    values="M20,100 L50,100 L60,70 L80,130 L100,90 L120,110 L140,95 L160,100 L180,100;M20,100 L50,100 L60,90 L80,110 L100,85 L120,115 L140,92 L160,100 L180,100;M20,100 L50,100 L60,70 L80,130 L100,90 L120,110 L140,95 L160,100 L180,100"
+                    dur="2.5s" repeatCount="indefinite" />
+                </path>
+              </svg>
+            </div>
+            <div class="module-card-content">
+              <div class="module-card-title">City Pulse</div>
+              <div class="module-card-desc">Real-time alerts, sentiment tracking, and citizen engagement analytics.
+              </div>
+              <a href="modules/pulse.html" class="module-card-link">→ Explore</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 4: IMPACT NUMBERS ═══ -->
+    <section class="impact-section section-full" data-section-id="impact">
+      <div class="impact-marquee">
+        <div class="marquee-track">
+          <span class="marquee-text">SMART CITY · NOVA · INTELLIGENT · CONNECTED · </span>
+          <span class="marquee-text">SMART CITY · NOVA · INTELLIGENT · CONNECTED · </span>
+          <span class="marquee-text">SMART CITY · NOVA · INTELLIGENT · CONNECTED · </span>
+          <span class="marquee-text">SMART CITY · NOVA · INTELLIGENT · CONNECTED · </span>
+        </div>
+      </div>
+
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <div class="impact-stat-rule"></div>
+          <div class="impact-stat-number" data-target="2847" data-suffix="">0</div>
+          <div class="impact-stat-label">Active Sensors</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat-rule"></div>
+          <div class="impact-stat-number" data-target="99" data-suffix=".7%">0</div>
+          <div class="impact-stat-label">System Uptime</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat-rule"></div>
+          <div class="impact-stat-number" data-target="7" data-suffix="">0</div>
+          <div class="impact-stat-label">City Modules</div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-stat-rule"></div>
+          <div class="impact-stat-number" data-target="142" data-suffix="K">0</div>
+          <div class="impact-stat-label">Citizens Served</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 5: 3 STEPS ═══ -->
+    <section class="steps-section" data-section-id="steps">
+      <div class="step-panel">
+        <div class="step-bg-num" data-scroll data-scroll-speed="-1">01</div>
+        <div class="step-content">
+          <div class="overline" style="margin-bottom: var(--space-2)">STEP ONE</div>
+          <h3 class="step-title" data-split="default">Choose</h3>
+          <p class="step-desc">Navigate the sidebar to select any urban system. Each module opens a dedicated command
+            center tailored to its domain.</p>
+        </div>
+        <div class="step-diagram">
+          <svg viewBox="0 0 200 200" fill="none">
+            <rect x="20" y="20" width="40" height="160" rx="4" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+            <circle cx="40" cy="50" r="6" fill="rgba(0,194,212,0.3)">
+              <animate attributeName="fill" values="rgba(0,194,212,0.3);rgba(0,194,212,0.8);rgba(0,194,212,0.3)"
+                dur="2s" begin="0s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="40" cy="80" r="6" fill="rgba(255,255,255,0.1)">
+              <animate attributeName="fill" values="rgba(255,255,255,0.1);rgba(0,232,122,0.6);rgba(255,255,255,0.1)"
+                dur="2s" begin="0.5s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="40" cy="110" r="6" fill="rgba(255,255,255,0.1)">
+              <animate attributeName="fill" values="rgba(255,255,255,0.1);rgba(245,166,35,0.6);rgba(255,255,255,0.1)"
+                dur="2s" begin="1s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="40" cy="140" r="6" fill="rgba(255,255,255,0.1)">
+              <animate attributeName="fill" values="rgba(255,255,255,0.1);rgba(108,53,222,0.6);rgba(255,255,255,0.1)"
+                dur="2s" begin="1.5s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step-panel">
+        <div class="step-bg-num" data-scroll data-scroll-speed="-1">02</div>
+        <div class="step-content">
+          <div class="overline" style="margin-bottom: var(--space-2)">STEP TWO</div>
+          <h3 class="step-title" data-split="default">Explore</h3>
+          <p class="step-desc">Dive into live 3D visualizations, interactive charts, and real-time data streams. Every
+            pixel is a data point.</p>
+        </div>
+        <div class="step-diagram">
+          <svg viewBox="0 0 200 200" fill="none">
+            <rect x="20" y="20" width="160" height="160" rx="4" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" />
+            <circle cx="60" cy="80" r="3" fill="#00c2d4" opacity="0.6">
+              <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="120" cy="60" r="3" fill="#00e87a" opacity="0.6">
+              <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" begin="0.3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="140" cy="120" r="3" fill="#f5a623" opacity="0.6">
+              <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" begin="0.6s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="80" cy="140" r="3" fill="#e8003d" opacity="0.6">
+              <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" begin="0.9s" repeatCount="indefinite" />
+            </circle>
+            <line x1="60" y1="80" x2="120" y2="60" stroke="rgba(0,194,212,0.2)" stroke-width="0.5" />
+            <line x1="120" y1="60" x2="140" y2="120" stroke="rgba(0,194,212,0.2)" stroke-width="0.5" />
+            <line x1="140" y1="120" x2="80" y2="140" stroke="rgba(0,194,212,0.2)" stroke-width="0.5" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="step-panel">
+        <div class="step-bg-num" data-scroll data-scroll-speed="-1">03</div>
+        <div class="step-content">
+          <div class="overline" style="margin-bottom: var(--space-2)">STEP THREE</div>
+          <h3 class="step-title" data-split="default">Act</h3>
+          <p class="step-desc">Submit service requests, adjust signal timing, book parking spaces. The dashboard is not
+            just a viewer — it's a control surface.</p>
+        </div>
+        <div class="step-diagram">
+          <svg viewBox="0 0 200 200" fill="none">
+            <rect x="40" y="40" width="120" height="90" rx="4" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+            <line x1="60" y1="65" x2="140" y2="65" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+            <line x1="60" y1="85" x2="120" y2="85" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+            <rect x="110" y="100" width="35" height="16" rx="3" fill="rgba(0,194,212,0.3)" />
+            <path d="M90,155 L95,162 L108,145" stroke="#00e87a" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" fill="none" opacity="0">
+              <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite" />
+              <animate attributeName="stroke-dashoffset" values="30;0;0;30" dur="3s" repeatCount="indefinite" />
+            </path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 6: FOOTER CTA ═══ -->
+    <section class="footer-cta-section section-full" data-section-id="footer">
+      <h2 class="footer-headline" data-split="hero">
+        <span class="line">YOUR CITY IS</span>
+        <span class="line">SMARTER THAN</span>
+        <span class="line">YOU THINK.</span>
+      </h2>
+
+      <a href="dashboard.html" class="cta-link footer-cta-link">
+        EXPLORE THE DASHBOARD <span class="arrow">→</span>
+      </a>
+
+      <div class="footer-bar bottom-bar">
+        <div class="bottom-bar-col">
+          <div class="bottom-bar-label">PLATFORM</div>
+          <div class="bottom-bar-value">Nova City v1.0</div>
+        </div>
+        <div class="bottom-bar-col">
+          <div class="bottom-bar-label">TECHNOLOGY</div>
+          <div class="bottom-bar-value">HTML · CSS · JS · GSAP · Three.js</div>
+        </div>
+        <div class="bottom-bar-col">
+          <div class="bottom-bar-label">STATUS</div>
+          <div class="bottom-bar-value">All Systems Operational</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Nova City &nbsp;·&nbsp; <a href="#">Twitter</a> <a href="#">GitHub</a> <a href="#">Dribbble</a></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+  <script src="https://unpkg.com/split-type"></script>
+  <script src="js/global.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+
+</html>
